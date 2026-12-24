@@ -1,0 +1,95 @@
+﻿---
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  id?: string;
+  required?: boolean;
+  optionalLabel?: boolean;
+  value?: string;
+  error?: string;
+  hint?: string;
+  placeholder?: string;
+  rows?: number;
+  options?: { value: string; label: string }[];
+}
+
+const {
+  label,
+  name,
+  type = 'text',
+  id = name,
+  required = false,
+  optionalLabel = false,
+  value = '',
+  error,
+  hint,
+  placeholder,
+  rows = 4,
+  options = []
+} = Astro.props;
+
+const describedBy = [
+  hint ? `${id}-hint` : '',
+  error ? `${id}-error` : ''
+].filter(Boolean).join(' ') || undefined;
+---
+
+<div class:list={['form-field', { 'has-error': Boolean(error) }]}>
+  <div class="label-wrapper">
+    <label for={id} class="field-label">
+      {label}
+      {required && <span class="required-indicator" aria-hidden="true">*</span>}
+    </label>
+    {optionalLabel && <span class="optional-badge">Optional</span>}
+  </div>
+
+  {hint && <p id={`${id}-hint`} class="field-hint">{hint}</p>}
+
+  {type === 'textarea' ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={rows}
+      required={required}
+      placeholder={placeholder}
+      aria-describedby={describedBy}
+      aria-invalid={Boolean(error)}
+      class="form-control"
+    >{value}</textarea>
+  ) : type === 'select' ? (
+    <select
+      id={id}
+      name={name}
+      required={required}
+      aria-describedby={describedBy}
+      aria-invalid={Boolean(error)}
+      class="form-control form-select"
+    >
+      <option value="">Select an option...</option>
+      {options.map(opt => (
+        <option value={opt.value} selected={opt.value === value}>{opt.label}</option>
+      ))}
+    </select>
+  ) : (
+    <input
+      type={type}
+      id={id}
+      name={name}
+      value={value}
+      required={required}
+      placeholder={placeholder}
+      aria-describedby={describedBy}
+      aria-invalid={Boolean(error)}
+      class="form-control"
+    />
+  )}
+
+  {error && (
+    <p id={`${id}-error`} class="field-error-msg" role="alert">
+      {error}
+    </p>
+  )}
+</div>
+
+

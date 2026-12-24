@@ -1,0 +1,32 @@
+﻿---
+import Button from './Button.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  serviceParam?: string;
+}
+
+const {
+  title = "Ready to Discuss Your Property?",
+  description = "Share your project goals and receive a clear, detailed estimate tailored to your residential site.",
+  serviceParam
+} = Astro.props;
+
+const estimateHref = serviceParam ? `/estimate?service=${serviceParam}` : '/estimate';
+---
+
+<section class="cta-band section">
+  <div class="container cta-band-inner reveal-on-scroll">
+    <div class="cta-band-content">
+      <h2 class="cta-band-title font-serif">{title}</h2>
+      <p class="cta-band-desc">{description}</p>
+    </div>
+    <div class="cta-band-actions">
+      <Button href={estimateHref} variant="secondary" size="lg">Request an Estimate</Button>
+      <Button href="/services" variant="outline" size="lg" class="btn-inverse-outline">Explore All Services</Button>
+    </div>
+  </div>
+</section>
+
+

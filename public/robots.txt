@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+Disallow: /thank-you
+
+Sitemap: https://apex-landscape-demo.vercel.app/sitemap.xml

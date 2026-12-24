@@ -1,0 +1,25 @@
+﻿---
+import type { FormValidationErrors } from '../../lib/types';
+
+interface Props {
+  errors?: FormValidationErrors;
+}
+
+const { errors } = Astro.props;
+const errorEntries = errors ? Object.entries(errors) : [];
+---
+
+{errorEntries.length > 0 && (
+  <div class="error-summary" role="alert" tabindex="-1" id="error-summary">
+    <h2 class="error-summary-title font-serif">There is a problem with your submission</h2>
+    <ul class="error-summary-list">
+      {errorEntries.map(([field, msg]) => (
+        <li>
+          <a href={`#${field}`} class="error-summary-link">{msg}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+

@@ -1,0 +1,33 @@
+﻿---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Request Received"
+  description="Your estimate request has been accepted for processing."
+  canonicalPath="/thank-you"
+  noindex={true}
+>
+  <div class="container section">
+    <div class="thank-you-card">
+      <div class="success-badge font-serif" aria-hidden="true">&#10003;</div>
+      <h1 class="page-title font-serif">Estimate Request Received</h1>
+      <p class="lead-text">
+        Thank you for reaching out to Apex Landscape. Your inquiry details have been successfully accepted for review.
+      </p>
+      <div class="info-box">
+        <h2 class="info-title font-serif">What Happens Next</h2>
+        <p>
+          We will review your property goals, evaluate site requirements, and prepare follow-up questions or an on-site consultation schedule.
+        </p>
+      </div>
+      <div class="actions">
+        <Button href="/" variant="primary" size="lg">Return to Homepage</Button>
+        <Button href="/services" variant="outline" size="lg">Explore Services</Button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+

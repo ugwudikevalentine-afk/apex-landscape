@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const { title, description, canonicalPath = '', noindex = false } = Astro.props;
+const siteUrl = 'https://apex-landscape-demo.vercel.app';
+const canonicalUrl = `${siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const fullTitle = `${title} | Apex Landscape`;
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Apex Landscape",
+  "url": siteUrl,
+  "description": "Professional residential landscaping, stonework, and seasonal care demonstration."
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && <meta name="robots" content="index, follow" />}
+
+<!-- Open Graph -->
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Apex Landscape" />
+
+<!-- Preload Fonts -->
+<link rel="preload" href="/fonts/fraunces-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/manrope-600.woff2" as="font" type="font/woff2" crossorigin />
+
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />

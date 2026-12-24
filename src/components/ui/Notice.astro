@@ -1,0 +1,20 @@
+﻿---
+interface Props {
+  type?: 'info' | 'warning' | 'error' | 'success';
+  title?: string;
+  class?: string;
+}
+
+const { type = 'info', title, class: className = '' } = Astro.props;
+---
+
+<div class:list={['notice-box', `notice-box--${type}`, className]} role={type === 'error' ? 'alert' : 'region'}>
+  <div class="notice-content">
+    {title && <strong class="notice-title">{title}</strong>}
+    <div class="notice-body">
+      <slot />
+    </div>
+  </div>
+</div>
+
+

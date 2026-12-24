@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+---
+<BaseLayout title="Residential Landscaping & Garden Design" description="Architectural planting plans, perennial borders, and soil rejuvenation for residential grounds.">
+  <div class="breadcrumbs">
+    <div class="container">
+      <ul class="breadcrumbs-list">
+        <li><a href="/" class="breadcrumbs-link">Home</a></li>
+        <li class="breadcrumbs-separator">/</li>
+        <li><a href="/services" class="breadcrumbs-link">Services</a></li>
+        <li class="breadcrumbs-separator">/</li>
+        <li class="breadcrumbs-item" aria-current="page">Landscaping & Garden Design</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section bg-light-ivory">
+    <div class="container-narrow">
+      <span class="eyebrow">Service Discipline 01</span>
+      <h1>Residential Landscaping & Garden Design</h1>
+      <p class="lead">Thoughtful planting plans, perennial borders, hedge boundaries, and soil management tailored to your local micro-climate.</p>
+
+      <h2>Our Horticultural Methodology</h2>
+      <p>A flourishing landscape starts beneath the surface. We conduct thorough soil composition and sun trajectory assessments before selecting plant varieties, ensuring deep root establishment and resilience across changing seasons.</p>
+
+      <div class="grid grid-2" style="margin-block: 2.5rem;">
+        <div class="card">
+          <h3 class="card-title">Native & Perennial Borders</h3>
+          <p>Layered floral and foliage compositions that provide continuous color, pollinator support, and low water demand.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Privacy Screening & Hedging</h3>
+          <p>Architectural evergreen borders, hornbeams, and structured boxwood hedging for natural boundary definition.</p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-1">
+            <span>What is the typical timeline for a garden installation?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div id="faq-1" class="accordion-content" hidden>
+            <p>Most residential garden installations span 2 to 4 weeks depending on site grading, soil preparation, and planting scale. We provide an exact project schedule during consultation.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-2">
+            <span>How do you select plants for specific soil types?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div id="faq-2" class="accordion-content" hidden>
+            <p>We test soil pH, drainage rate, and sun exposure before recommending species. Native and climate-adapted selections are prioritized for long-term health.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Plan Your Garden Transformation</h2>
+      <p>Schedule a consultation to discuss your planting goals and receive an itemized estimate.</p>
+      <a href="/estimate" class="btn btn-primary">Request an Estimate</a>
+    </div>
+  </section>
+
+  <script is:inline src="/scripts/accordion.js"></script>
+</BaseLayout>

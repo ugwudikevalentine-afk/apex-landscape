@@ -1,0 +1,45 @@
+﻿---
+interface Props {
+  selectedValues?: string[];
+  error?: string;
+}
+
+const { selectedValues = [], error } = Astro.props;
+
+const services = [
+  { value: 'landscaping', label: 'Residential Landscaping' },
+  { value: 'hardscaping', label: 'Custom Stonework & Hardscaping' },
+  { value: 'snow-removal', label: 'Winter Property Care' },
+  { value: 'not-sure', label: 'Not Sure / General Consultation' }
+];
+---
+
+<fieldset class:list={['service-checkboxes', { 'has-error': Boolean(error) }]} aria-describedby={error ? 'services-error' : undefined}>
+  <legend class="field-legend">
+    Services of Interest <span class="required-indicator" aria-hidden="true">*</span>
+  </legend>
+  <p class="field-hint">Select all that apply to your property goals.</p>
+
+  <div class="checkbox-grid">
+    {services.map(svc => (
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          name="services"
+          value={svc.value}
+          checked={selectedValues.includes(svc.value)}
+          class="checkbox-input"
+        />
+        <span class="checkbox-text">{svc.label}</span>
+      </label>
+    ))}
+  </div>
+
+  {error && (
+    <p id="services-error" class="field-error-msg" role="alert">
+      {error}
+    </p>
+  )}
+</fieldset>
+
+

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+---
+<BaseLayout title="Winter Property Care & Snow Management" description="Scheduled residential snow clearance for private lanes, driveways, and pedestrian access.">
+  <div class="breadcrumbs">
+    <div class="container">
+      <ul class="breadcrumbs-list">
+        <li><a href="/" class="breadcrumbs-link">Home</a></li>
+        <li class="breadcrumbs-separator">/</li>
+        <li><a href="/services" class="breadcrumbs-link">Services</a></li>
+        <li class="breadcrumbs-separator">/</li>
+        <li class="breadcrumbs-item" aria-current="page">Winter Property Care</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section bg-light-ivory">
+    <div class="container-narrow">
+      <span class="eyebrow">Service Discipline 03</span>
+      <h1>Winter Property Care & Snow Management</h1>
+      <p class="lead">Seasonal clearing for private driveways, access lanes, and pedestrian steps, paired with surface-safe de-icing treatments.</p>
+
+      <h2>Seasonal Service Scope & Protocols</h2>
+      <p>Our seasonal winter contracts provide scheduled snow management for residential properties. We pre-stake driveway edges in autumn, utilize non-abrasive poly-blade equipment to protect stone surfaces, and apply pet-safe melting compounds.</p>
+
+      <div class="grid grid-2" style="margin-block: 2.5rem;">
+        <div class="card">
+          <h3 class="card-title">Driveway & Lane Clearance</h3>
+          <p>Scheduled mechanical clearing for residential access lanes, turning circles, and garage aprons.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Walkway & Step Stewardship</h3>
+          <p>Hand-clearing and calcium chloride application for delicate flagstone entryways, steps, and porch landings.</p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-s1">
+            <span>How are stone surfaces protected during plowing?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div id="faq-s1" class="accordion-content" hidden>
+            <p>We equip all blades with polyurethane edges to prevent scratching on natural stone and decorative paver surfaces.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-s2">
+            <span>What de-icing agents are utilized?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div id="faq-s2" class="accordion-content" hidden>
+            <p>We use premium calcium chloride and magnesium blends that are gentle on masonry mortar, safe for adjacent turf, and friendly for household pets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Secure Winter Property Stewardship</h2>
+      <p>Reserve seasonal winter coverage for your residential driveway and walkways.</p>
+      <a href="/estimate" class="btn btn-primary">Request an Estimate</a>
+    </div>
+  </section>
+
+  <script is:inline src="/scripts/accordion.js"></script>
+</BaseLayout>

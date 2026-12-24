@@ -1,0 +1,165 @@
+﻿---
+import FormField from './FormField.astro';
+import ServiceCheckboxes from './ServiceCheckboxes.astro';
+import ErrorSummary from './ErrorSummary.astro';
+import Notice from '../ui/Notice.astro';
+import Button from '../ui/Button.astro';
+import type { EstimateFormData, FormValidationErrors } from '../../lib/types';
+
+interface Props {
+  isConfigured: boolean;
+  initialData?: Partial<EstimateFormData>;
+  errors?: FormValidationErrors;
+  timestampToken?: string;
+}
+
+const {
+  isConfigured,
+  initialData = {},
+  errors = {},
+  timestampToken = ''
+} = Astro.props;
+
+const propertyTypeOptions = [
+  { value: 'single-family', label: 'Single-Family Home' },
+  { value: 'townhome', label: 'Townhome' },
+  { value: 'multi-unit', label: 'Multi-Unit Residential' },
+  { value: 'other', label: 'Other Property' }
+];
+
+const timelineOptions = [
+  { value: 'asap', label: 'As Soon as Feasible' },
+  { value: 'this-season', label: 'During This Current Season' },
+  { value: 'next-season', label: 'Planning for Next Season' },
+  { value: 'flexible', label: 'Flexible / Exploring Ideas' }
+];
+---
+
+<div class="estimate-form-wrapper">
+  {!isConfigured && (
+    <Notice type="info" title="Demonstration Mode">
+      This form is operating in demonstration mode. Client-side validation is active, but submitted inquiries are not transmitted to an external inbox.
+    </Notice>
+  )}
+
+  <ErrorSummary errors={errors} />
+
+  <form
+    id="estimate-form"
+    method="POST"
+    action="/estimate"
+    class="estimate-form"
+  >
+    <div class="visually-hidden" aria-hidden="true">
+      <label for="form-website-field">Leave this field blank</label>
+      <input type="text" id="form-website-field" name="honeypot" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <input type="hidden" name="timestamp" value={timestampToken} id="form-timestamp-token" />
+
+    <fieldset class="form-fieldset">
+      <legend class="fieldset-legend font-serif">1. Your Contact Information</legend>
+      <div class="field-row">
+        <FormField
+          label="Full Name"
+          name="fullName"
+          required={true}
+          value={initialData.fullName}
+          error={errors.fullName}
+          placeholder="e.g. Eleanor Vance"
+        />
+        <FormField
+          label="Email Address"
+          name="email"
+          type="email"
+          required={true}
+          value={initialData.email}
+          error={errors.email}
+          placeholder="e.g. eleanor@example.com"
+        />
+      </div>
+      <FormField
+        label="Phone Number"
+        name="phone"
+        type="tel"
+        optionalLabel={true}
+        value={initialData.phone}
+        error={errors.phone}
+        hint="Optional. Provide if you prefer a phone consultation."
+        placeholder="(555) 000-0000"
+      />
+    </fieldset>
+
+    <fieldset class="form-fieldset">
+      <legend class="fieldset-legend font-serif">2. Property & Services</legend>
+      <div class="field-row">
+        <FormField
+          label="Property Type"
+          name="propertyType"
+          type="select"
+          optionalLabel={true}
+          value={initialData.propertyType}
+          error={errors.propertyType}
+          options={propertyTypeOptions}
+        />
+        <FormField
+          label="Area / Neighborhood"
+          name="areaNeighborhood"
+          optionalLabel={true}
+          value={initialData.areaNeighborhood}
+          error={errors.areaNeighborhood}
+          placeholder="e.g. Oakridge Heights"
+        />
+      </div>
+
+      <ServiceCheckboxes
+        selectedValues={initialData.services}
+        error={errors.services}
+      />
+    </fieldset>
+
+    <fieldset class="form-fieldset">
+      <legend class="fieldset-legend font-serif">3. Project Scope & Timing</legend>
+      <FormField
+        label="Project Description"
+        name="projectDescription"
+        type="textarea"
+        optionalLabel={true}
+        value={initialData.projectDescription}
+        error={errors.projectDescription}
+        hint="Tell us about your property goals, site conditions, or specific design elements."
+        placeholder="Briefly describe what you'd like to achieve..."
+        rows={4}
+      />
+      <FormField
+        label="Desired Timeline"
+        name="timeline"
+        type="select"
+        optionalLabel={true}
+        value={initialData.timeline}
+        error={errors.timeline}
+        options={timelineOptions}
+      />
+    </fieldset>
+
+    <div class="form-footer">
+      <p class="hint-privacy">
+        Apex Landscape respects your privacy. Form information is not sold. In configured mode, details are shared with Resend only as necessary to process your estimate request. In demonstration mode, information is not transmitted.
+      </p>
+      <div class="submit-row">
+        <Button
+          type="submit"
+          variant="secondary"
+          size="lg"
+          id="estimate-submit-btn"
+        >
+          {isConfigured ? 'Submit Estimate Request' : 'Demonstrate Validation'}
+        </Button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script is:inline src="/scripts/estimate-client.js"></script>
+
+

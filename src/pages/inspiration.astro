@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+
+const projects = [
+  {
+    title: 'Terraced Flagstone Garden Patio',
+    category: 'hardscaping',
+    desc: 'Multi-level bluestone patio featuring mortared fieldstone retaining walls and integrated perimeter boxwood plantings.',
+    icon: '???'
+  },
+  {
+    title: 'Layered Native Perennial Border',
+    category: 'landscaping',
+    desc: 'Sun-drenched border with ornamental grasses, purple coneflower, and structured evergreen privacy hedging.',
+    icon: '??'
+  },
+  {
+    title: 'Granite Courtyard & Private Driveway',
+    category: 'hardscaping',
+    desc: 'Permeable Belgian block paver apron connecting to a hand-laid thermal granite motor court.',
+    icon: '??'
+  },
+  {
+    title: 'Woodland Shade Canopy Garden',
+    category: 'landscaping',
+    desc: 'Curated native fern and hosta micro-climate beneath mature oak canopy with natural moss rock edging.',
+    icon: '??'
+  },
+  {
+    title: 'Winter Lane Clearance & Ice Stewardship',
+    category: 'winter-care',
+    desc: 'Proactive residential driveway staking, rubber-edge snow clearing, and pet-friendly calcium chloride treatment.',
+    icon: '??'
+  },
+  {
+    title: 'Natural Gas Masonry Fire Feature',
+    category: 'hardscaping',
+    desc: 'Built-in ashlar limestone fire circle with circular flagstone seating ledge engineered for autumn gatherings.',
+    icon: '??'
+  }
+];
+---
+
+<BaseLayout title="Inspiration Gallery" description="Curated examples of residential landscape architecture, stonework, and property management.">
+  <section class="section bg-light-ivory">
+    <div class="container">
+      <div class="section-header" style="text-align: center; max-width: 750px; margin-inline: auto;">
+        <span class="eyebrow">Design Concepts & Ideation</span>
+        <h1>Inspiration for Your Property</h1>
+        <p class="lead" style="margin-inline: auto;">Browse curated examples of outdoor living architecture, planting styles, and stone masonry details to spark ideas for your residential grounds.</p>
+      </div>
+
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All Concepts</button>
+        <button class="filter-btn" data-filter="landscaping" aria-pressed="false">Landscaping</button>
+        <button class="filter-btn" data-filter="hardscaping" aria-pressed="false">Hardscaping</button>
+        <button class="filter-btn" data-filter="winter-care" aria-pressed="false">Winter Care</button>
+      </div>
+
+      <div class="grid grid-3 gallery-grid">
+        {projects.map((p) => (
+          <div class="card gallery-card" data-category={p.category}>
+            <div class="gallery-visual-placeholder">{p.icon}</div>
+            <div class="card-badge">{p.category.replace('-', ' ')}</div>
+            <h3 class="card-title">{p.title}</h3>
+            <p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/scripts/gallery-filter.js"></script>
+</BaseLayout>

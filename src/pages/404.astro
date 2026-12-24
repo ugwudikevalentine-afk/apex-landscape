@@ -1,0 +1,27 @@
+﻿---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested page could not be located."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <div class="container section">
+    <div class="not-found-content">
+      <span class="error-code font-serif">404</span>
+      <h1 class="page-title font-serif">Page Not Found</h1>
+      <p class="error-desc">
+        The page you are looking for may have been relocated or is temporarily unavailable.
+      </p>
+      <div class="error-actions">
+        <Button href="/" variant="primary" size="lg">Return to Homepage</Button>
+        <Button href="/services" variant="outline" size="lg">Explore Services</Button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+---
+<BaseLayout title="Custom Hardscaping & Stonework" description="Natural flagstone terraces, retaining walls, steps, and outdoor living masonry.">
+  <div class="breadcrumbs">
+    <div class="container">
+      <ul class="breadcrumbs-list">
+        <li><a href="/" class="breadcrumbs-link">Home</a></li>
+        <li class="breadcrumbs-separator">/</li>
+        <li><a href="/services" class="breadcrumbs-link">Services</a></li>
+        <li class="breadcrumbs-separator">/</li>
+        <li class="breadcrumbs-item" aria-current="page">Custom Hardscaping & Stonework</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section bg-light-ivory">
+    <div class="container-narrow">
+      <span class="eyebrow">Service Discipline 02</span>
+      <h1>Custom Hardscaping & Stonework</h1>
+      <p class="lead">Structural stone terraces, retaining walls, outdoor kitchens, walkways, and masonry engineered on frost-durable gravel base systems.</p>
+
+      <h2>Engineered for Frost Durability</h2>
+      <p>True stonework longevity relies on structural base depth and water management. Our masonry installations feature geotextile separation, compacted crushed aggregate bases, and concealed sub-surface drainage to prevent shifting and frost heave.</p>
+
+      <div class="grid grid-2" style="margin-block: 2.5rem;">
+        <div class="card">
+          <h3 class="card-title">Flagstone & Paver Patios</h3>
+          <p>Hand-dressed thermal bluestone, granite, and permeable paver surfaces set with polymeric or mortared joints.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Structural Retaining Walls</h3>
+          <p>Engineered fieldstone and dry-stack limestone retaining systems designed for slope stabilization and grade transitions.</p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-h1">
+            <span>What base depth do you excavate for stone patios?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div id="faq-h1" class="accordion-content" hidden>
+            <p>We excavate 8 to 12 inches for pedestrian patios and 12 to 18 inches for driveways, backfilling with crushed angular stone compacted in mechanical lifts.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-h2">
+            <span>Do you provide natural stone samples prior to construction?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div id="faq-h2" class="accordion-content" hidden>
+            <p>Yes. We bring physical stone samples (bluestone, limestone, fieldstone, granite) to your site so you can view textures and colors under your property's natural lighting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Build an Enduring Stone Environment</h2>
+      <p>Connect with our team to explore stonework concepts and receive a comprehensive project estimate.</p>
+      <a href="/estimate" class="btn btn-primary">Request an Estimate</a>
+    </div>
+  </section>
+
+  <script is:inline src="/scripts/accordion.js"></script>
+</BaseLayout>

@@ -1,0 +1,128 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import { generateTimestampToken } from '../../lib/crypto';
+
+let token = '';
+try {
+  token = generateTimestampToken();
+} catch (e) {
+  token = `${Date.now()}.demo_token`;
+}
+---
+
+<BaseLayout title="Request an Estimate" description="Share your project goals and request a clear, comprehensive residential landscape estimate.">
+  <section class="section bg-light-ivory">
+    <div class="container-narrow">
+      <div class="section-header">
+        <span class="eyebrow">Transparent Project Scoping</span>
+        <h1>Request Your Property Estimate</h1>
+        <p class="lead">Share your project details, timeline, and property goals. We will review your site information and follow up with a clear consultation plan.</p>
+      </div>
+
+      <div class="notice notice-warning">
+        <div class="notice-title">Demonstration Mode</div>
+        <p style="margin-bottom: 0;">This form operates in honest demonstration mode. Client-side validation is active, but submitted inquiries are not transmitted to an external inbox.</p>
+      </div>
+
+      <div class="error-summary" hidden tabindex="-1">
+        <div class="error-summary-title">Please correct the following errors:</div>
+        <ul class="error-summary-list"></ul>
+      </div>
+
+      <form class="estimate-form" method="POST" action="/estimate">
+        <!-- Anti-Abuse Honeypot (Strictly Hidden) -->
+        <div class="honeypot-field" style="display:none!important;visibility:hidden!important;position:absolute!important;left:-9999px!important;" aria-hidden="true">
+          <label for="honeypot">Leave this field blank</label>
+          <input type="text" id="honeypot" name="honeypot" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <input type="hidden" name="timestamp" value={token} />
+
+        <fieldset>
+          <legend>1. Your Contact Information</legend>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name *</label>
+              <input class="form-input" type="text" id="fullName" name="fullName" placeholder="e.g. Eleanor Vance" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="e.g. eleanor@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="phone">Phone Number (Optional)</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
+            <div class="field-hint">Optional. Provide if you prefer a phone consultation.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Property & Services</legend>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="propertyType">Property Type (Optional)</label>
+              <select class="form-select" id="propertyType" name="propertyType">
+                <option value="">Select property type...</option>
+                <option value="single-family">Single-Family Residence</option>
+                <option value="estate">Private Estate / Acreage</option>
+                <option value="hoa">HOA / Community Common</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="areaNeighborhood">Neighborhood / Area (Optional)</label>
+              <input class="form-input" type="text" id="areaNeighborhood" name="areaNeighborhood" placeholder="e.g. Highland Park" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;" id="services-fieldset">
+            <span class="form-label">Services of Interest * (Select at least one)</span>
+            <div class="checkbox-grid">
+              <label class="checkbox-card">
+                <input type="checkbox" name="services" value="landscaping" />
+                <span>Landscape Architecture</span>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" name="services" value="hardscaping" />
+                <span>Stonework & Patios</span>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" name="services" value="snow-removal" />
+                <span>Winter Snow Clearance</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Project Scope</legend>
+          <div class="form-group">
+            <label class="form-label" for="projectDescription">Project Details (Optional)</label>
+            <textarea class="form-textarea" id="projectDescription" name="projectDescription" rows="4" placeholder="Describe your site goals, property dimensions, or current challenges..."></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="timeline">Desired Timeline (Optional)</label>
+            <select class="form-select" id="timeline" name="timeline">
+              <option value="">Select timeline...</option>
+              <option value="immediate">Immediate / Next 30 Days</option>
+              <option value="this-season">This Coming Season</option>
+              <option value="planning">Long-Range Planning</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-block" style="padding: 1.1rem; font-size: 1.05rem;">
+          Submit Estimate Request
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline src="/scripts/estimate-client.js"></script>
+</BaseLayout>

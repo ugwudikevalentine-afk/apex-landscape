@@ -1,0 +1,29 @@
+﻿---
+interface AccordionItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: AccordionItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<div class:list={['accordion-group', className]}>
+  {items.map((item) => (
+    <details class="accordion-item" name="faq-group">
+      <summary class="accordion-summary">
+        <span class="accordion-question font-serif">{item.question}</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="accordion-content">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+
